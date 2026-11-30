@@ -26,7 +26,7 @@ def build_calendar(lessons: list[dict], output_file: str) -> None:
         ).replace(tzinfo=TIMEZONE)
 
         identity = "|".join(
-            [lesson["date"], str(lesson["period"]), lesson["subject"]]
+            [lesson["date"], str(lesson["period"])]
         )
         uid = sha256(identity.encode("utf-8")).hexdigest() + "@timetable-sync"
 
