@@ -2,7 +2,7 @@
   "xml_sha256": "266a4671f08677dc2c4e37bcdca113cd9ac502363054532f589a9906350fd29c",
   "source_url": "https://c3tranquoctuan.quangngai.edu.vn/tkb/tran-quoc-tuan/ban goc Sang 2026_tuan 13 gui_subgroups.xml",
   "source_effective_date": "2026-11-30",
-  "applied_week_start": "2026-11-30",
   "status": "live",
-  "last_error": null
+  "last_error": null,
+  "applied_week_start": "2026-11-30"
 }
