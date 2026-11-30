@@ -2,6 +2,16 @@ name: Update timetable calendar
 
 on:
   workflow_dispatch:
+    inputs:
+      subscription_test_mode:
+        description: "Chọn phiên bản feed thử nghiệm (29 hoặc 28 sự kiện)"
+        required: false
+        type: choice
+        options:
+          - keep
+          - 29
+          - 28
+        default: keep
   schedule:
     # 18:17 Vietnam time (UTC+7)
     - cron: "17 11 * * *"
@@ -39,11 +49,20 @@ jobs:
       - name: Generate calendar
         run: python main.py
 
+      - name: Generate Apple Calendar subscription test feed
+        env:
+          TEST_MODE_INPUT: ${{ github.event.inputs.subscription_test_mode || 'keep' }}
+        run: |
+          if [ "$TEST_MODE_INPUT" != "keep" ]; then
+            echo "$TEST_MODE_INPUT" > data/subscription_test_mode.txt
+          fi
+          python scripts/generate_subscription_test.py
+
       - name: Persist last known-good timetable
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/current_schedule.xml data/schedule_state.json
+          git add data/current_schedule.xml data/schedule_state.json data/subscription_test_mode.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore: cache latest valid timetable"
             git push
