@@ -89,14 +89,14 @@ class WeekRolloverTests(unittest.TestCase):
                 for e in Calendar.from_ical(first_path.read_bytes()).walk()
                 if e.name == "VEVENT"
                 and e.decoded("dtstart").date().isoformat() == "2026-12-07"
-                and e.decoded("dtstart").hour == 6
-                and e.decoded("dtstart").minute == 45
+                and e.decoded("dtstart").hour == 7
+                and e.decoded("dtstart").minute == 15
             )
             changed_uid = next(
                 str(e.decoded("uid")) for e in second_events
                 if e.decoded("dtstart").date().isoformat() == "2026-12-07"
-                and e.decoded("dtstart").hour == 6
-                and e.decoded("dtstart").minute == 45
+                and e.decoded("dtstart").hour == 7
+                and e.decoded("dtstart").minute == 15
             )
             self.assertEqual(first_uid, changed_uid)
 
