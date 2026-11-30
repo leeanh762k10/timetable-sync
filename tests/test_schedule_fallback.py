@@ -8,7 +8,7 @@ from src.crawler import TimetableSource
 from main import resolve_schedule
 
 
-GOOD_XML = b"""<?xml version="1.0" encoding="UTF-8"?>
+GOOD_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <Students_Timetable>
   <Subgroup name="11B04 Nhóm con tự động">
     <Day name="Thứ 2">
@@ -20,7 +20,7 @@ GOOD_XML = b"""<?xml version="1.0" encoding="UTF-8"?>
     </Day>
   </Subgroup>
 </Students_Timetable>
-"""
+""".encode("utf-8")
 BAD_XML = b"<Students_Timetable><Subgroup"
 
 
