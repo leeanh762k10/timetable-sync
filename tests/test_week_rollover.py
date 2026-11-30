@@ -75,7 +75,7 @@ class WeekRolloverTests(unittest.TestCase):
 
             first_events = {
                 (e.decoded("dtstart").date(), e.decoded("dtstart").hour,
-                 e.decoded("summary")): str(e.decoded("uid"))
+                 e.decoded("summary")): (e.decoded("uid").decode("utf-8") if isinstance(e.decoded("uid"), bytes) else str(e.decoded("uid")) )
                 for e in Calendar.from_ical(first_path.read_bytes()).walk()
                 if e.name == "VEVENT"
             }
