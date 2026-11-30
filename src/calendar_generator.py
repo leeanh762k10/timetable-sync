@@ -10,11 +10,11 @@ from icalendar import Calendar, Event
 from config import TIMEZONE
 
 
-def build_calendar(lessons: list[dict], output_file: str) -> None:
+def build_calendar(lessons: list[dict], output_file: str, calendar_name: str = "Thời khóa biểu") -> None:
     calendar = Calendar()
     calendar.add("prodid", "-//timetable-sync//VN//")
     calendar.add("version", "2.0")
-    calendar.add("x-wr-calname", "Thời khóa biểu")
+    calendar.add("x-wr-calname", calendar_name)
     calendar.add("x-wr-timezone", "Asia/Ho_Chi_Minh")
 
     for lesson in lessons:
