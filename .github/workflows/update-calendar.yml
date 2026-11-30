@@ -20,6 +20,7 @@ on:
           - keep
           - request
           - cancel
+          - restore
         default: keep
   schedule:
     # 18:17 Vietnam time (UTC+7)
