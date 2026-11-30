@@ -90,7 +90,7 @@ class WeekRolloverTests(unittest.TestCase):
             ]
 
             first_uid = next(
-                str(e.decoded("uid"))
+                uid_text(e)
                 for e in Calendar.from_ical(first_path.read_bytes()).walk()
                 if e.name == "VEVENT"
                 and e.decoded("dtstart").date().isoformat() == "2026-12-07"
