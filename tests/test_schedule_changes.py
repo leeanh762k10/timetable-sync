@@ -82,7 +82,7 @@ class ScheduleChangeTests(unittest.TestCase):
         self.assertIn(expected_uid, old_events)
         self.assertIn(expected_uid, new_events)
         self.assertEqual(
-            str(new_events[expected_uid].decoded("summary")),
+            (new_events[expected_uid].decoded("summary").decode("utf-8") if isinstance(new_events[expected_uid].decoded("summary"), bytes) else str(new_events[expected_uid].decoded("summary"))),
             "Toán — Thầy Giáo Viên Mới",
         )
         self.assertEqual(len(old_events), 29)
