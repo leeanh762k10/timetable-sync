@@ -17,6 +17,11 @@ WEEK_13 = date(2026, 11, 30)
 WEEK_14 = date(2026, 12, 7)
 
 
+def uid_text(event):
+    value = event.decoded("uid")
+    return value.decode("utf-8") if isinstance(value, bytes) else str(value)
+
+
 class WeekRolloverTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,7 +80,7 @@ class WeekRolloverTests(unittest.TestCase):
 
             first_events = {
                 (e.decoded("dtstart").date(), e.decoded("dtstart").hour,
-                 e.decoded("summary")): (e.decoded("uid").decode("utf-8") if isinstance(e.decoded("uid"), bytes) else str(e.decoded("uid")) )
+                 e.decoded("summary")): uid_text(e)
                 for e in Calendar.from_ical(first_path.read_bytes()).walk()
                 if e.name == "VEVENT"
             }
