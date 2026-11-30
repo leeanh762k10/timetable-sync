@@ -35,7 +35,11 @@ def build_calendar(lessons: list[dict], output_file: str) -> None:
         event.add("dtstamp", datetime.now(TIMEZONE))
         event.add("dtstart", start)
         event.add("dtend", end)
-        event.add("summary", f"Tiết {lesson['period']} – {lesson['subject']}")
+        teacher = lesson.get("teacher", "").strip()
+        summary = lesson["subject"].strip()
+        if teacher:
+            summary = f"{summary} — {teacher}"
+        event.add("summary", summary)
 
         details = []
         if lesson.get("teacher"):
