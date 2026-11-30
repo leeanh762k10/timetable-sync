@@ -12,6 +12,15 @@ on:
           - 29
           - 28
         default: keep
+      itip_test_mode:
+        description: "Chọn trạng thái feed iTIP thử nghiệm"
+        required: false
+        type: choice
+        options:
+          - keep
+          - request
+          - cancel
+        default: keep
   schedule:
     # 18:17 Vietnam time (UTC+7)
     - cron: "17 11 * * *"
@@ -57,12 +66,20 @@ jobs:
             echo "$TEST_MODE_INPUT" > data/subscription_test_mode.txt
           fi
           python scripts/generate_subscription_test.py
+      - name: Generate isolated iTIP REQUEST/CANCEL experiment feed
+        env:
+          ITIP_MODE_INPUT: ${{ github.event.inputs.itip_test_mode || 'keep' }}
+        run: |
+          if [ "$ITIP_MODE_INPUT" != "keep" ]; then
+            echo "$ITIP_MODE_INPUT" > data/itip_test_mode.txt
+          fi
+          python scripts/generate_itip_test.py
 
       - name: Persist last known-good timetable
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/current_schedule.xml data/schedule_state.json data/subscription_test_mode.txt
+          git add data/current_schedule.xml data/schedule_state.json data/subscription_test_mode.txt data/itip_test_mode.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore: cache latest valid timetable"
             git push
